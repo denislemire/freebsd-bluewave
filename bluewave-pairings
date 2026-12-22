@@ -1,0 +1,15 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Only the address filter runs with administrator privileges.
+set -eu
+umask 077
+directory="${XDG_CACHE_HOME:-$HOME/.cache}/bluewave"
+mkdir -p "$directory"
+tmp=$(mktemp "$directory/paired.XXXXXX")
+trap 'unlink "$tmp"' EXIT
+@LOCALBASE@/bin/sudo /usr/bin/awk '
+    NF == 2 && $1 ~ /^([[:xdigit:]]{2}:){5}[[:xdigit:]]{2}$/ &&
+        $2 ~ /^[[:xdigit:]]{32}$/ {print tolower($1)}
+' /var/db/hcsecd.keys >"$tmp"
+mv -f "$tmp" "$directory/paired"
+trap - EXIT
