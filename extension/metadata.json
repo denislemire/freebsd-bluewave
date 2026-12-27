@@ -3,5 +3,6 @@
   "name": "Bluewave · FreeBSD Bluetooth",
   "description": "Bluetooth devices and headset battery levels in Quick Settings.",
   "shell-version": ["51"],
-  "version": 1
+  "version": 1,
+  "gettext-domain": "freebsd-bluewave"
 }

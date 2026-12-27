@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Bluewave
+Comment=Bluetooth devices and headset batteries
+Keywords=Bluetooth;Headphones;Battery;
+Icon=bluetooth-symbolic
+Categories=Settings;HardwareSettings;
+Exec="@PREFIX@/bin/bluewave"

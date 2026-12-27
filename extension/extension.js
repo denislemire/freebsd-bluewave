@@ -3,7 +3,7 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import St from 'gi://St';
-import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {Extension, gettext as _, ngettext} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {QuickMenuToggle, SystemIndicator} from 'resource:///org/gnome/shell/ui/quickSettings.js';
@@ -11,11 +11,13 @@ import {QuickMenuToggle, SystemIndicator} from 'resource:///org/gnome/shell/ui/q
 const BUS = 'org.freebsd.Bluewave1';
 const PATH = '/org/freebsd/Bluewave1';
 const ICON = 'bluetooth-symbolic';
+// The service reports errors in English. An empty msgid would return the catalog header.
+const localized = text => text ? _(text) : text;
 
 const BluewaveToggle = GObject.registerClass(class BluewaveToggle extends QuickMenuToggle {
     _init() {
-        super._init({title: 'Bluetooth', subtitle: 'Checking…', iconName: ICON, toggleMode: false});
-        this.menu.setHeader(ICON, 'Bluetooth', 'Bluewave');
+        super._init({title: _('Bluetooth'), subtitle: _('Checking…'), iconName: ICON, toggleMode: false});
+        this.menu.setHeader(ICON, _('Bluetooth'), 'Bluewave');
         this.connect('clicked', () => this.menu.open());
     }
 });
@@ -62,7 +64,7 @@ export default class BluewaveExtension extends Extension {
         } catch (error) {
             if (this._cancel === cancel) {
                 console.error(error);
-                this._render([], [], 'Service unavailable');
+                this._render([], [], _('Service unavailable'));
             }
         } finally {
             if (this._cancel === cancel) this._pending = false;
@@ -75,11 +77,11 @@ export default class BluewaveExtension extends Extension {
         this._refresh();
         try {
             const [value] = await this._call('CheckBattery', new GLib.Variant('(s)', [address]), '(i)');
-            if (this._cancel === cancel) Main.notify(name, `Battery level · ${value}%`);
+            if (this._cancel === cancel) Main.notify(name, _('Battery level · %d%%').format(value));
         } catch (error) {
             if (this._cancel === cancel) {
                 Gio.DBusError.strip_remote_error(error);
-                Main.notify('Bluewave', error.message);
+                Main.notify('Bluewave', localized(error.message));
             }
         } finally {
             if (this._cancel === cancel) {
@@ -100,24 +102,25 @@ export default class BluewaveExtension extends Extension {
             const [, name, , , , , level] = connected[0];
             toggle.subtitle = level < 0 ? name : `${name} · ${level}%`;
         } else {
-            toggle.subtitle = error ?? (!nodes.length ? 'No adapter' :
-                connected.length ? `${connected.length} connected` : 'Not connected');
+            toggle.subtitle = error ?? (!nodes.length ? _('No adapter') :
+                connected.length ? ngettext('%d connected', '%d connected', connected.length)
+                    .format(connected.length) : _('Not connected'));
         }
         const menu = toggle.menu;
         const key = JSON.stringify([devices, error, nodes, this._checking, Math.floor(Date.now() / 60000)]);
         if (key === this._key) return;
         this._key = key;
         menu.removeAll();
-        for (const [title, group] of [['Connected', connected], ['Paired', paired], ['Saved', saved]]) {
+        for (const [title, group] of [[_('Connected'), connected], [_('Paired'), paired], [_('Saved'), saved]]) {
             if (!group.length) continue;
             menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem(title));
             for (const [address, name, , , , eligible, level, timestamp] of group.slice(0, 8)) {
                 const row = new PopupMenu.PopupMenuItem(name);
                 if (eligible) {
                     const minutes = Math.max(0, Math.floor((Date.now() / 1000 - timestamp) / 60));
-                    const age = minutes ? `${minutes}m ago` : 'just now';
-                    const text = this._checking === address ? 'Checking…' :
-                        level < 0 ? 'Check battery' : `${level}% · ${age}`;
+                    const age = minutes ? _('%dm ago').format(minutes) : _('just now');
+                    const text = this._checking === address ? _('Checking…') :
+                        level < 0 ? _('Check battery') : `${level}% · ${age}`;
                     row.add_child(new St.Label({text, x_expand: true, x_align: 2, y_align: 2}));
                     row.connect('activate', () => this._check(address, name));
                     row.setSensitive(!this._checking);
@@ -130,7 +133,7 @@ export default class BluewaveExtension extends Extension {
         if (!devices.length)
             menu.addMenuItem(new PopupMenu.PopupMenuItem(error ?? toggle.subtitle, {reactive: false}));
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-        menu.addAction('Bluetooth Settings…', () => this._open());
+        menu.addAction(_('Bluetooth Settings…'), () => this._open());
     }
 
     _open() {

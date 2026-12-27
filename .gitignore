@@ -1,5 +1,8 @@
 /bluewave
 /bluewaved
+/bluewave.desktop
+/locale/
+/po/*.pot
 /test-hfp
 *.core
 /paths.h*
