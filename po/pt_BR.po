@@ -1,0 +1,205 @@
+# Brazilian Portuguese translation for freebsd-bluewave.
+# SPDX-License-Identifier: BSD-2-Clause
+msgid ""
+msgstr ""
+"Project-Id-Version: freebsd-bluewave\n"
+"Report-Msgid-Bugs-To: https://github.com/denislemire/freebsd-bluewave/"
+"issues\n"
+"POT-Creation-Date: 2026-12-26 21:02-0300\n"
+"PO-Revision-Date: 2026-12-26 21:02-0300\n"
+"Last-Translator: rclenzi <38884854+rclenzi@users.noreply.github.com>\n"
+"Language-Team: Brazilian Portuguese\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: app.c
+#, c-format
+msgid "Headset battery · %d%%"
+msgstr "Bateria do fone · %d%%"
+
+#: app.c
+msgid "Checking headset battery…"
+msgstr "Verificando a bateria do fone…"
+
+#: app.c
+msgid "Paired devices"
+msgstr "Dispositivos pareados"
+
+#: app.c
+msgid "Offline devices from the last pairing list refresh."
+msgstr ""
+"Dispositivos desconectados, conforme a última atualização da lista de "
+"pareamento."
+
+#: app.c extension/extension.js
+msgid "Connected"
+msgstr "Conectados"
+
+#: app.c
+msgid "Saved devices"
+msgstr "Dispositivos salvos"
+
+#: app.c
+msgid ""
+"Names from the FreeBSD Bluetooth address book. Pairing may still be required."
+msgstr ""
+"Nomes da lista de endereços Bluetooth do FreeBSD. Talvez ainda seja "
+"necessário parear."
+
+#: app.c
+msgctxt "device"
+msgid "Paired"
+msgstr "Pareado"
+
+#: app.c
+msgid "Temporary connection"
+msgstr "Conexão temporária"
+
+#: app.c
+#, c-format
+msgid "%s · Checked at %s"
+msgstr "%s · Verificado às %s"
+
+#: app.c
+msgid "Check headset battery"
+msgstr "Verificar a bateria do fone"
+
+#: app.c
+msgid "No devices connected"
+msgstr "Nenhum dispositivo conectado"
+
+#: app.c
+msgid "No Bluetooth adapter"
+msgstr "Nenhum adaptador Bluetooth"
+
+#: app.c
+msgid "Turn on a saved device or pair a new one."
+msgstr "Ligue um dispositivo salvo ou pareie um novo."
+
+#: app.c
+msgid "Check the Bluetooth controller."
+msgstr "Verifique o controlador Bluetooth."
+
+#: app.c
+msgid "Device setup"
+msgstr "Configuração de dispositivos"
+
+#: app.c
+msgid "Pair New Device…"
+msgstr "Parear novo dispositivo…"
+
+#: app.c
+msgid "Classic Bluetooth"
+msgstr "Bluetooth clássico"
+
+#: app.c
+msgid "Refresh Paired Devices…"
+msgstr "Atualizar dispositivos pareados…"
+
+#: app.c
+msgid "Import device addresses from hcsecd"
+msgstr "Importar endereços de dispositivos do hcsecd"
+
+#: app.c
+msgid "These actions open Console and require administrator access."
+msgstr "Estas ações abrem o Console e exigem acesso de administrador."
+
+#: app.c
+msgid "Bluetooth adapter"
+msgstr "Adaptador Bluetooth"
+
+#: app.c
+msgid "Unavailable"
+msgstr "Indisponível"
+
+#: app.c
+msgid "Bluetooth unavailable"
+msgstr "Bluetooth indisponível"
+
+#: app.c extension/extension.js
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: app.c
+msgid "Refresh connections"
+msgstr "Atualizar conexões"
+
+#: service.c
+msgid "Headset did not report a battery level"
+msgstr "O fone não informou o nível da bateria"
+
+#: service.c
+msgid "Another check is in progress"
+msgstr "Já há outra verificação em andamento"
+
+#: service.c
+msgid "Requires an encrypted Classic Bluetooth connection"
+msgstr "Requer uma conexão Bluetooth clássica criptografada"
+
+#: extension/extension.js
+msgid "Checking…"
+msgstr "Verificando…"
+
+#: extension/extension.js
+msgid "Service unavailable"
+msgstr "Serviço indisponível"
+
+#: extension/extension.js
+#, javascript-format
+msgid "Battery level · %d%%"
+msgstr "Nível da bateria · %d%%"
+
+#: extension/extension.js
+msgid "No adapter"
+msgstr "Nenhum adaptador"
+
+#: extension/extension.js
+#, javascript-format
+msgid "%d connected"
+msgid_plural "%d connected"
+msgstr[0] "%d conectado"
+msgstr[1] "%d conectados"
+
+#: extension/extension.js
+msgid "Not connected"
+msgstr "Não conectado"
+
+#: extension/extension.js
+msgid "Paired"
+msgstr "Pareados"
+
+#: extension/extension.js
+msgid "Saved"
+msgstr "Salvos"
+
+#: extension/extension.js
+#, javascript-format
+msgid "%dm ago"
+msgstr "há %d min"
+
+#: extension/extension.js
+msgid "just now"
+msgstr "agora mesmo"
+
+#: extension/extension.js
+msgid "Check battery"
+msgstr "Verificar bateria"
+
+#: extension/extension.js
+msgid "Bluetooth Settings…"
+msgstr "Configurações de Bluetooth…"
+
+#: bluewave.desktop.in
+msgid "Bluewave"
+msgstr "Bluewave"
+
+#: bluewave.desktop.in
+msgid "Bluetooth devices and headset batteries"
+msgstr "Dispositivos Bluetooth e baterias de fones"
+
+#: bluewave.desktop.in
+msgid "Bluetooth;Headphones;Battery;"
+msgstr "Bluetooth;Fones;Bateria;"
